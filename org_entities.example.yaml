@@ -1,0 +1,29 @@
+# org_entities.example.yaml
+# EXAMPLE ONLY — no real PII.  Copy to org_entities.yaml and populate
+# with your organisation's actual data.  org_entities.yaml is in .gitignore.
+#
+# The anonymizer replaces these tokens case-insensitively.
+
+companies:
+  "Example Med Group": "Enterprise Healthcare Network"
+  "ExMed": "Enterprise Healthcare Network"
+
+systems:
+  "Example HIS": "Core Clinical HIS"
+  "Example LIS": "Core Clinical LIS"
+
+vendors:
+  "Example ITSM": "Enterprise ITSM System"
+  "Example VDI": "VDI Platform"
+
+personnel:
+  "Смирнов": "Incident Coordinator"
+  "Петрова": "L1 Service Desk Agent A"
+  "Иванов": "L2 Application Support (HIS)"
+  "Сидоров": "Network Engineer"
+  "Кузнецов": "InfoSec Team"
+
+sites:
+  "Example City": "Regional Queue (Fallback Bucket)"
+  "Example Street 1": "Clinic Site #1"
+  "Example Street 2": "Clinic Site #2"

@@ -1,0 +1,11 @@
+jsonschema>=4.17
+pyyaml>=6.0
+openai>=1.0
+pytest>=7.0
+pytesseract>=0.3
+Pillow>=9.0
+pandas>=1.5
+
+# Optional: NER for enhanced PII detection
+# spacy>=3.0
+# natasha>=1.0

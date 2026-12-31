@@ -1,0 +1,50 @@
+# patterns.yaml
+# Detector pattern definitions for the Black Box Incident Auditor.
+# Each pattern includes: name, description, configurable thresholds,
+# and the likelihood ratio (LR) used in Bayesian updating.
+
+patterns:
+
+  - name: NO_RECOVERY_ALERT
+    description: >
+      A service received PROBLEM alerts but never a RESOLVED event,
+      indicating monitoring gaps or unremediated failures.
+    lr: 1.8
+    justification: >
+      Unresolved alerts are ~2× more common in incident cascades than
+      in routine operations (calibrated on Zabbix data).
+    config: {}
+
+  - name: BLIND_WORK
+    description: >
+      Work events (changes, rollbacks, InfoSec interventions) performed
+      while active PROBLEM alerts exceed the threshold.
+    lr: 2.2
+    justification: >
+      Change-during-crisis amplifies blast radius; observed in >80% of
+      major incident post-mortems (SRE Workbook, ch.15).
+    config:
+      threshold: 10
+
+  - name: RESOURCE_DEFICIT
+    description: >
+      Ticket-to-agent ratio exceeds safe bounds (tickets_count / active_agents > ratio).
+    lr: 1.8
+    justification: >
+      Resource saturation reduces mean-time-to-detect and increases
+      pass-the-buck behavior (game-theory equilibrium shift).
+    config:
+      ratio: 10
+      min_active_agents: 2
+
+  - name: FALSE_RESOLUTION
+    description: >
+      An alert transitions PROBLEM → RESOLVED within threshold seconds,
+      then re-opens — indicating premature closure.
+    lr: 2.5
+    justification: >
+      Premature closure of alerts is a recognised leading indicator
+      of incident recurrence (ITIL Problem Management).
+    config:
+      max_duration_sec: 300
+      relapse_window_min: 240

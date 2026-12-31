@@ -1,0 +1,82 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Black Box Incident Canonical Schema",
+  "description": "Canonical event schema for the Black Box Incident Auditor pipeline.",
+  "type": "object",
+  "required": ["incident_id", "metadata", "events"],
+  "properties": {
+    "incident_id": {
+      "type": "string",
+      "description": "Unique incident identifier, e.g. INC-31-07"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Organisational metadata about the incident context",
+      "properties": {
+        "company": { "type": "string" },
+        "system": { "type": "string" },
+        "scale": { "type": "string" }
+      }
+    },
+    "events": {
+      "type": "array",
+      "description": "Ordered list of canonical events extracted from source data",
+      "items": {
+        "type": "object",
+        "required": ["type", "raw_text"],
+        "properties": {
+          "ts": {
+            "type": "string",
+            "description": "ISO-8601 timestamp or combined date+time string"
+          },
+          "time": {
+            "type": "string",
+            "description": "HH:MM or HH:MM:SS time of event"
+          },
+          "date": {
+            "type": "string",
+            "description": "YYYY-MM-DD date of event"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["ALERT", "CHAT", "TICKET", "WORK", "INCIDENT_OPEN", "UNKNOWN"],
+            "description": "Event classification"
+          },
+          "actor": {
+            "type": ["string", "null"],
+            "description": "Anonymised actor identifier"
+          },
+          "service": {
+            "type": ["string", "null"],
+            "description": "Affected service name"
+          },
+          "host": {
+            "type": ["string", "null"],
+            "description": "Affected hostname (anonymised if applicable)"
+          },
+          "status": {
+            "type": ["string", "null"],
+            "enum": ["PROBLEM", "RESOLVED", "UNKNOWN", null],
+            "description": "Alert/event status"
+          },
+          "ticket": {
+            "type": ["string", "null"],
+            "description": "Ticket identifier if present"
+          },
+          "raw_text": {
+            "type": "string",
+            "description": "Anonymised raw text excerpt"
+          },
+          "source": {
+            "type": "string",
+            "description": "Source system: zabbix_mail, zabbix_table, chat, ticket_log"
+          },
+          "comment": {
+            "type": ["string", "null"],
+            "description": "Optional comment"
+          }
+        }
+      }
+    }
+  }
+}
