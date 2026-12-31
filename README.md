@@ -51,7 +51,7 @@ individual rationality leads to collective failure.
 
 ```bash
 pip install -r requirements.txt
-python main.py              # OCR → data/INC-*.json
+# python main.py              # OCR → data/INC-*.json
 python report.py            # AUDIT_<id>.md
 python probability_grid.py  # PROB_GRID_<id>.md
 python org_audit.py         # ORG_AUDIT_<org>.md
